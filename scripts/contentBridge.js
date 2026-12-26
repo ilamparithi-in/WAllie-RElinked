@@ -63,8 +63,32 @@ window.addEventListener('message', (event) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((msg) => {
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === 'CLEAR_PREVIEW_CACHE') {
     window.postMessage({ type: 'CLEAR_WA_LINK_PREVIEW_CACHE' }, '*');
+    return false;
+  }
+  if (msg?.type === 'GET_PREVIEW_CACHE_COUNT') {
+    const requestId = 'cnt_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+    let settled = false;
+    const finish = (count) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      window.removeEventListener('message', handler);
+      sendResponse({ count });
+    };
+    const handler = (event) => {
+      if (
+        event.data?.type === 'WA_LP_CACHE_COUNT_RES' &&
+        event.data.requestId === requestId
+      ) {
+        finish(typeof event.data.count === 'number' ? event.data.count : 0);
+      }
+    };
+    const timeout = setTimeout(() => finish(0), 1000);
+    window.addEventListener('message', handler);
+    window.postMessage({ type: 'GET_WA_LINK_PREVIEW_CACHE_COUNT', requestId }, '*');
+    return true;
   }
 });

@@ -392,7 +392,21 @@ chrome.runtime.onMessage.addListener((request, _sender, sendResponse) => {
   }
 
   if (request.type === 'GET_CACHE_COUNT') {
-    sendResponse({ count: PREVIEW_CACHE.size });
-    return false;
+    chrome.tabs.query({ url: '*://web.whatsapp.com/*' }, async (tabs) => {
+      let maxTabCount = 0;
+      await Promise.all(
+        (tabs || []).map(async (tab) => {
+          if (!tab.id) return;
+          try {
+            const res = await chrome.tabs.sendMessage(tab.id, { type: 'GET_PREVIEW_CACHE_COUNT' });
+            if (typeof res?.count === 'number' && res.count > maxTabCount) {
+              maxTabCount = res.count;
+            }
+          } catch {}
+        })
+      );
+      sendResponse({ count: Math.max(PREVIEW_CACHE.size, maxTabCount) });
+    });
+    return true;
   }
 });

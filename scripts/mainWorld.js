@@ -165,6 +165,25 @@ function initLinkPreview() {
           linkPreviewCache?.getNewsletterPreviewCache?.()?.clear?.();
         }
       } catch {}
+    } else if (event.data?.type === 'GET_WA_LINK_PREVIEW_CACHE_COUNT') {
+      let count = 0;
+      try {
+        if (typeof window.require === 'function') {
+          const linkPreviewCache = window.require('WAWebLinkPreviewCache');
+          const previewCount = linkPreviewCache?.getPreviewCache?.()?.size;
+          const newsletterCount = linkPreviewCache?.getNewsletterPreviewCache?.()?.size;
+          if (typeof previewCount === 'number') count += previewCount;
+          if (typeof newsletterCount === 'number') count += newsletterCount;
+        }
+      } catch {}
+      window.postMessage(
+        {
+          type: 'WA_LP_CACHE_COUNT_RES',
+          requestId: event.data.requestId,
+          count
+        },
+        '*'
+      );
     }
   });
 }
