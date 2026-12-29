@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "WAllie - RElinked",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "Instant OpenGraph link previews for WhatsApp Web without phone timeouts. Reverse-engineered client-side preview scraper.",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "storage",
     "declarativeNetRequest",
@@ -44,7 +45,7 @@
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "WAllie - RElinked",
+    "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

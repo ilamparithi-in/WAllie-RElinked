@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "WAllie - RElinked",
+    "description": "Display name of the extension"
+  },
+  "extDescription": {
+    "message": "Instant OpenGraph link previews for WhatsApp Web without phone timeouts. Reverse-engineered client-side preview scraper.",
+    "description": "Description shown on extension cards and browser store"
+  },
+  "popupSubtitle": {
+    "message": "Instant OpenGraph Previews for WhatsApp Web",
+    "description": "Subtitle in the extension popup header"
+  },
+  "cardTitle": {
+    "message": "Desktop Link Previews",
+    "description": "Main card title"
+  },
+  "statusActive": {
+    "message": "Active",
+    "description": "Badge when extension is enabled"
+  },
+  "statusDisabled": {
+    "message": "Disabled",
+    "description": "Badge when extension is disabled"
+  },
+  "cardDesc": {
+    "message": "Scrapes OpenGraph metadata and renders rich link cards locally on your Linux desktop without relying on peer-to-peer Signal requests to your primary phone. Eliminates 7-second timeouts when your phone is unreachable, offline, or being repaired.",
+    "description": "Main card description"
+  },
+  "enablePreviews": {
+    "message": "Enable Previews",
+    "description": "Toggle label"
+  },
+  "specDirectFetch": {
+    "message": "Direct HTTP Fetch",
+    "description": "Spec badge"
+  },
+  "specThumbnailer": {
+    "message": "Thumbnailer (≤30KB)",
+    "description": "Spec badge"
+  },
+  "specActionHook": {
+    "message": "Main-World Action Hook",
+    "description": "Spec badge"
+  },
+  "previewCache": {
+    "message": "Preview Cache",
+    "description": "Cache section title"
+  },
+  "cacheCount_one": {
+    "message": "$COUNT$ item in memory",
+    "description": "Singular cache count badge",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }
+  },
+  "cacheCount_other": {
+    "message": "$COUNT$ items in memory",
+    "description": "Plural cache count badge",
+    "placeholders": {
+      "count": { "content": "$1", "example": "5" }
+    }
+  },
+  "cacheDesc": {
+    "message": "Flushes cached OpenGraph models and thumbnail buffers to force fresh re-scraping.",
+    "description": "Cache description"
+  },
+  "clearCache": {
+    "message": "Clear Cache",
+    "description": "Clear cache button label"
+  },
+  "clearing": {
+    "message": "Clearing...",
+    "description": "Clear cache button loading label"
+  },
+  "cleared": {
+    "message": "Cleared!",
+    "description": "Clear cache button done label"
+  },
+  "disclaimersTitle": {
+    "message": "Security & Privacy Disclaimers",
+    "description": "Warning callout header"
+  },
+  "disclaimerIp": {
+    "message": "<strong>Client IP & Network Exposure:</strong> Generating previews locally causes your desktop client to send direct HTTP/HTTPS requests to the shared URL's host server. This exposes your device's public IP address, TLS fingerprint, and headers to that website before you even send the message. Native WhatsApp normally proxies these requests through your primary phone or WhatsApp infrastructure.",
+    "description": "IP exposure disclaimer"
+  },
+  "disclaimerHook": {
+    "message": "<strong>Client-Side JavaScript Hooking:</strong> Injects an interceptor into WhatsApp Web's main-world JavaScript runtime (<code>WAWebLinkPreviewChatAction.getLinkPreview</code>) to substitute desktop OpenGraph models directly into the message composer.",
+    "description": "JS hooking disclaimer"
+  },
+  "parityNote": {
+    "message": "<strong>Desktop Parity Note:</strong> Official WhatsApp Web runs inside a browser sandbox and cannot make cross-origin requests. WhatsApp Desktop for Windows works around this by using a native C++ Edge WebView2 bridge (<code>cr:17219.getWindowsBridge().linksPreview</code>) to scrape previews locally. This extension provides the equivalent bridge architecture on Linux.",
+    "description": "Architecture context callout"
+  }
+}

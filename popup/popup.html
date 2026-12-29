@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WAllie - RElinked</title>
+  <title data-i18n="extName">WAllie - RElinked</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -16,8 +16,8 @@
       </svg>
     </div>
     <div class="header-text">
-      <div class="title">WAllie - RElinked</div>
-      <div class="subtitle">Instant OpenGraph Previews for WhatsApp Web</div>
+      <div class="title" data-i18n="extName">WAllie - RElinked</div>
+      <div class="subtitle" data-i18n="popupSubtitle">Instant OpenGraph Previews for WhatsApp Web</div>
     </div>
   </div>
 
@@ -26,16 +26,16 @@
     <div class="card">
       <div class="card-header">
         <div class="card-title-row">
-          <span class="card-title">Desktop Link Previews</span>
-          <span id="status-badge" class="badge badge-active">Active</span>
+          <span class="card-title" data-i18n="cardTitle">Desktop Link Previews</span>
+          <span id="status-badge" class="badge badge-active" data-i18n="statusActive">Active</span>
         </div>
-        <p class="card-desc">
+        <p class="card-desc" data-i18n="cardDesc">
           Scrapes OpenGraph metadata and renders rich link cards locally on your Linux desktop without relying on peer-to-peer Signal requests to your primary phone. Eliminates 7-second timeouts when your phone is unreachable, offline, or being repaired.
         </p>
       </div>
 
       <div class="card-toggle-row">
-        <span class="toggle-label">Enable Previews</span>
+        <span class="toggle-label" data-i18n="enablePreviews">Enable Previews</span>
         <label class="switch">
           <input type="checkbox" id="toggle-enabled" checked>
           <span class="slider"></span>
@@ -51,7 +51,7 @@
             <line x1="6" y1="6" x2="6.01" y2="6"></line>
             <line x1="6" y1="18" x2="6.01" y2="18"></line>
           </svg>
-          Direct HTTP Fetch
+          <span data-i18n="specDirectFetch">Direct HTTP Fetch</span>
         </span>
         <span class="spec-badge">
           <svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00a884" stroke-width="2">
@@ -62,14 +62,14 @@
             <line x1="9" y1="20" x2="9" y2="23"></line>
             <line x1="15" y1="20" x2="15" y2="23"></line>
           </svg>
-          Thumbnailer (&le;30KB)
+          <span data-i18n="specThumbnailer">Thumbnailer (&le;30KB)</span>
         </span>
         <span class="spec-badge">
           <svg class="spec-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00a884" stroke-width="2">
             <polyline points="4 17 10 11 4 5"></polyline>
             <line x1="12" y1="19" x2="20" y2="19"></line>
           </svg>
-          Main-World Action Hook
+          <span data-i18n="specActionHook">Main-World Action Hook</span>
         </span>
       </div>
 
@@ -77,17 +77,17 @@
       <div class="cache-row">
         <div>
           <div class="cache-title">
-            <span>Preview Cache</span>
+            <span data-i18n="previewCache">Preview Cache</span>
             <span id="cache-count" class="cache-badge">0 items in memory</span>
           </div>
-          <p class="cache-desc">Flushes cached OpenGraph models and thumbnail buffers to force fresh re-scraping.</p>
+          <p class="cache-desc" data-i18n="cacheDesc">Flushes cached OpenGraph models and thumbnail buffers to force fresh re-scraping.</p>
         </div>
         <button id="clear-cache-btn" class="btn btn-secondary">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f15c6d" stroke-width="2">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
           </svg>
-          <span>Clear Cache</span>
+          <span data-i18n="clearCache">Clear Cache</span>
         </button>
       </div>
     </div>
@@ -100,13 +100,13 @@
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
-        <span>Security & Privacy Disclaimers</span>
+        <span data-i18n="disclaimersTitle">Security & Privacy Disclaimers</span>
       </div>
       <ul class="callout-list">
-        <li>
+        <li data-i18n-html="disclaimerIp">
           <strong>Client IP & Network Exposure:</strong> Generating previews locally causes your desktop client to send direct HTTP/HTTPS requests to the shared URL's host server. This exposes your device's public IP address, TLS fingerprint, and headers to that website before you even send the message. Native WhatsApp normally proxies these requests through your primary phone or WhatsApp infrastructure.
         </li>
-        <li>
+        <li data-i18n-html="disclaimerHook">
           <strong>Client-Side JavaScript Hooking:</strong> Injects an interceptor into WhatsApp Web's main-world JavaScript runtime (<code>WAWebLinkPreviewChatAction.getLinkPreview</code>) to substitute desktop OpenGraph models directly into the message composer.
         </li>
       </ul>
@@ -119,12 +119,13 @@
         <line x1="12" y1="16" x2="12" y2="12"></line>
         <line x1="12" y1="8" x2="12.01" y2="8"></line>
       </svg>
-      <div>
+      <div data-i18n-html="parityNote">
         <strong>Desktop Parity Note:</strong> Official WhatsApp Web runs inside a browser sandbox and cannot make cross-origin requests. WhatsApp Desktop for Windows works around this by using a native C++ Edge WebView2 bridge (<code>cr:17219.getWindowsBridge().linksPreview</code>) to scrape previews locally. This extension provides the equivalent bridge architecture on Linux.
       </div>
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
